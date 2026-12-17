@@ -1,0 +1,20 @@
+databases:
+  - name: easierreview-db
+    engine: postgres
+    plan: free
+
+services:
+  - type: web
+    name: easierreview-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: easierreview-db
+          property: connectionString
+      - key: ENVIRONMENT
+        value: production
