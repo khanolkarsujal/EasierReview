@@ -4,9 +4,11 @@
 - Unit 0 complete.
 - Git bootstrap complete: repository initialized on `main` and pushed to `https://github.com/khanolkarsujal/EasierReview.git`.
 - M1 Foundation complete locally. Deployment to Render is still pending.
+- Render API service uses **Root Directory = `backend`**; commands run from inside `backend/`.
 
 ## Current Goal
 - Deploy the M1 backend to Render with managed Postgres, then verify `/api/health` through the Netlify rewrite.
+- Render service settings: Build `pip install -r requirements.txt`, Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, Health Check `/api/health`.
 
 ## Completed
 - PRD, architecture, standards, workflow rules, overview, and UI context drafted.
@@ -31,11 +33,11 @@
   - `backend/` package with FastAPI app and `/api/health`.
   - Config via `pydantic-settings`, including Render `postgres://` URL normalization.
   - SQLAlchemy engine/session factory and declarative base.
-  - Alembic setup with `alembic.ini` and `backend/migrations/`.
+  - Alembic setup with `backend/alembic.ini` and `backend/migrations/`.
   - Pydantic response schema for health output.
   - Thin router; health logic in a service module.
   - Shared frontend API helper at `frontend/js/api.js`.
-  - `pyproject.toml`, `requirements.txt`, `.env.example`, and `render.yaml`.
+  - `pyproject.toml`, `backend/requirements.txt`, `.env.example`, and `render.yaml`.
   - Netlify rewrites for `/api/*` and `/r/*` pointing at the planned Render service.
   - `python -m ruff check .` passes.
   - `python -m pytest` passes (3 tests).

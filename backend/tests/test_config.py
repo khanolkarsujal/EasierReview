@@ -1,6 +1,6 @@
 """Tests for application configuration."""
 
-from backend.app.config import Settings
+from app.config import Settings
 
 
 def test_render_postgres_url_is_normalized() -> None:
