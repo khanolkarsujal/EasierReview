@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Easier Reviews &mdash; Tracked QR codes for Google reviews</title>
+    <meta
+      name="description"
+      content="Easier Reviews turns your Google review link into a tracked QR code. One scan opens your Google review page directly, and every scan is counted in your dashboard."
+    />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="./fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <nav class="site-nav" aria-label="Main">
+      <div class="nav-bar container-wide">
+        <a class="brand" href="#top" aria-label="Easier Reviews, home">
+          <img src="./assets/logo.svg" alt="" class="brand-mark" width="32" height="32" />
+          <span class="brand-name">Easier Reviews</span>
+        </a>
+
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#why">The problem</a>
+            <a href="#saving">How it works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="nav-actions">
+            <a class="nav-text-link" href="/demo">Try demo</a>
+            <a class="nav-text-link" href="/login">Log in</a>
+            <a class="btn btn-primary btn-small" href="/signup">Sign up</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero-shell">
+        <div class="hero-card container-wide">
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow reveal">
+                <span class="eyebrow-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path class="spark-big" d="M12 2.5c.45 5.3 3.25 8.1 8.55 8.55-5.3.45-8.1 3.25-8.55 8.55-.45-5.3-3.25-8.1-8.55-8.55 5.3-.45 8.1-3.25 8.55-8.55Z" fill="currentColor"/>
+                    <path class="spark-small" d="M19 1.5c.2 2.35 1.45 3.6 3.8 3.8-2.35.2-3.6 1.45-3.8 3.8-.2-2.35-1.45-3.6-3.8-3.8 2.35-.2 3.6-1.45 3.8-3.8Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                Built for local businesses in India
+              </p>
+
+              <h1 class="hero-title reveal">
+                <span class="line">More Google reviews.</span>
+                <span class="line">From one <span class="mark"><span class="mark-fill" aria-hidden="true"></span><span class="mark-text">tracked QR.</span></span></span>
+              </h1>
+
+              <p class="hero-sub reveal">
+                Paste your Google review link. Get a QR that sends customers straight to Google.<br class="hide-mobile" />
+                See every scan in one simple dashboard.
+              </p>
+
+              <div class="hero-actions reveal">
+                <a class="btn btn-primary" href="/signup">
+                  <span>Start free trial</span>
+                  <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="btn btn-outline" href="/demo">Try live demo</a>
+              </div>
+              <p class="hero-note reveal">First month free, then &#8377;99/month. Payment setup required. Cancel anytime.</p>
+            </div>
+
+          <!-- APP MOCK -->
+          <div class="app-mock reveal" aria-label="Easier Reviews mobile preview">
+            <div class="app-window phone-frame">
+              <div class="phone-notch" aria-hidden="true"><span></span></div>
+
+              <div class="phone-topbar">
+                <div class="phone-brand">
+                  <img src="./assets/logo.svg" alt="" class="phone-brand-logo" />
+                  <span>Easier Reviews</span>
+                </div>
+                <span class="phone-pill">QR flow</span>
+              </div>
+
+              <div class="phone-stepper" aria-label="Review flow steps">
+                <button class="phone-step is-active" type="button" data-screen="0" aria-controls="screen-0" aria-pressed="true">
+                  <span class="phone-step-num">1</span><span class="phone-step-label">Link</span>
+                </button>
+                <button class="phone-step" type="button" data-screen="1" aria-controls="screen-1" aria-pressed="false">
+                  <span class="phone-step-num">2</span><span class="phone-step-label">QR</span>
+                </button>
+                <button class="phone-step" type="button" data-screen="2" aria-controls="screen-2" aria-pressed="false">
+                  <span class="phone-step-num">3</span><span class="phone-step-label">Google</span>
+                </button>
+                <button class="phone-step" type="button" data-screen="3" aria-controls="screen-3" aria-pressed="false">
+                  <span class="phone-step-num">4</span><span class="phone-step-label">Scans</span>
+                </button>
+              </div>
+
+              <div class="phone-screens">
+                <!-- Screen 1 -->
+                <section class="phone-screen is-active" id="screen-0" data-screen="0">
+                  <p class="phone-kicker">Step 1</p>
+                  <h2 class="phone-title">Paste your Google review link</h2>
+                  <p class="phone-sub">Use the share link from your Google review page. This is where customers will go after scanning.</p>
+
+                  <div class="phone-card">
+                    <label class="phone-label" for="mock-link">Google review share link</label>
+                    <div class="phone-input-row">
+                      <span class="phone-input-icon" aria-hidden="true">G</span>
+                      <input id="mock-link" class="phone-input" type="text" value="google.com/maps/.../review" readonly />
+                    </div>
+                    <div class="phone-actions">
+                      <span class="phone-btn-primary">Create tracked QR</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-hint">
+                    <span class="phone-hint-dot"></span>
+                    <span>One link. One tracked QR code.</span>
+                  </div>
+                </section>
+
+                <!-- Screen 2 -->
+                <section class="phone-screen" id="screen-1" data-screen="1">
+                  <p class="phone-kicker">Step 2</p>
+                  <h2 class="phone-title">Your QR code is ready</h2>
+                  <p class="phone-sub">Place it at the counter, on a table, or on the wall where customers can scan it.</p>
+
+                  <div class="phone-card phone-card-center">
+                    <div class="phone-qr" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                      <i></i>
+                    </div>
+                    <p class="phone-qr-title">Scan for Google reviews</p>
+                    <p class="phone-qr-sub">For Riya's Salon</p>
+                    <div class="phone-place-tags">
+                      <span>Counter</span><span>Table</span><span>Wall</span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Screen 3 -->
+                <section class="phone-screen" id="screen-2" data-screen="2">
+                  <p class="phone-kicker">Step 3</p>
+                  <h2 class="phone-title">One scan opens Google</h2>
+                  <p class="phone-sub">Customers scan the QR and go straight to your Google review page. No app. No extra EasierReview page.</p>
+
+                  <div class="phone-card phone-card-center">
+                    <div class="phone-scan-visual" aria-hidden="true">
+                      <div class="phone-scan-qr"><span></span><span></span><span></span><i></i></div>
+                      <span class="phone-scan-arrow">&rarr;</span>
+                      <div class="phone-scan-google"><span>G</span></div>
+                    </div>
+                    <p class="phone-qr-title">Direct to your review page</p>
+                    <p class="phone-qr-sub">Customers submit their review on Google.</p>
+                  </div>
+
+                  <p class="phone-small-note">We never post reviews for customers.</p>
+                </section>
+
+                <!-- Screen 4 -->
+                <section class="phone-screen" id="screen-3" data-screen="3">
+                  <p class="phone-kicker">Step 4</p>
+                  <h2 class="phone-title">You see every scan</h2>
+                  <p class="phone-sub">Easier Reviews counts each scan and shows it in your dashboard. Scans are not reviews.</p>
+
+                  <div class="phone-card">
+                    <div class="phone-stat-grid">
+                      <div class="phone-stat">
+                        <span class="phone-stat-number">12</span>
+                        <span class="phone-stat-label">Today</span>
+                      </div>
+                      <div class="phone-stat">
+                        <span class="phone-stat-number">48</span>
+                        <span class="phone-stat-label">7 days</span>
+                      </div>
+                      <div class="phone-stat">
+                        <span class="phone-stat-number">31</span>
+                        <span class="phone-stat-label">Unique</span>
+                      </div>
+                    </div>
+                    <div class="phone-scan-chart" aria-hidden="true">
+                      <span style="height:38%"></span><span style="height:56%"></span><span style="height:44%"></span>
+                      <span style="height:72%"></span><span style="height:61%"></span><span style="height:88%"></span><span style="height:70%"></span>
+                    </div>
+                    <div class="phone-actions">
+                      <span class="phone-btn-primary">Open dashboard</span>
+                    </div>
+                  </div>
+
+                  <p class="phone-small-note">Demo data shown for preview.</p>
+                </section>
+              </div>
+
+              <div class="phone-nav" aria-hidden="true">
+                <span class="phone-nav-bar"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+      <!-- WHY / SCATTER -->
+      <section class="scatter-section" id="why">
+        <div class="container-narrow scatter-inner">
+          <div class="scatter-copy reveal">
+            <p class="eyebrow eyebrow-center">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              The problem
+            </p>
+            <h2 class="section-title center">Happy customers forget. Reviews get lost.</h2>
+            <p class="section-lead center">
+              Most people mean to leave a review&mdash;but Google's review page is hard to find after they leave.
+              A tracked QR at your counter opens it in one scan.
+            </p>
+          </div>
+
+          <div class="tag-cloud reveal" aria-label="Common reasons reviews get missed">
+            <span class="float-tag" style="--i:1;--r:-6deg;"><span class="tag-ico tag-ico-note">!</span>Customers leave quickly</span>
+            <span class="float-tag" style="--i:2;--r:5deg;"><span class="tag-ico tag-ico-x">&times;</span>Awkward to ask</span>
+            <span class="float-tag" style="--i:3;--r:-4deg;"><span class="tag-ico tag-ico-ig">&#9888;</span>Staff forgets</span>
+            <span class="float-tag" style="--i:4;--r:6deg;"><span class="tag-ico tag-ico-wp">&#128269;</span>Link is hard to find</span>
+            <span class="float-tag" style="--i:5;--r:-8deg;"><span class="tag-ico tag-ico-pdf">G</span>Google page is confusing</span>
+            <span class="float-tag" style="--i:6;--r:7deg;"><span class="tag-ico tag-ico-chrome">G</span>Hard to find on Google</span>
+            <span class="float-tag" style="--i:7;--r:-3deg;"><span class="tag-ico tag-ico-mail">&#8634;</span>No simple next step</span>
+            <span class="float-tag" style="--i:8;--r:4deg;"><span class="tag-ico tag-ico-tg">&#9201;</span>The moment passes</span>
+            <span class="float-tag" style="--i:9;--r:-2deg;"><span class="tag-ico tag-ico-li">&#9733;</span>Good visits, no proof</span>
+          </div>
+
+          <div class="funnel-connector reveal" aria-hidden="true">
+            <span class="funnel-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINDING / DEMO -->
+      <section id="finding" class="finding-section">
+        <div class="container-narrow">
+          <div class="reveal">
+            <p class="eyebrow eyebrow-center">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              How it works
+            </p>
+            <h2 class="section-title center">From your link to a tracked QR.</h2>
+            <p class="section-lead center max-560">
+              Paste your Google review share link. Get a tracked QR code you can place at your counter, table, or wall.
+              Customers scan it, go straight to your Google review page, and you see the scan in your dashboard.
+            </p>
+          </div>
+
+          <div class="search-demo reveal" id="searchDemo">
+            <div class="search-demo-top">
+              <svg viewBox="0 0 24 24" class="search-demo-icon" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div class="search-demo-query">
+                <span id="typedQuery"></span><span class="typing-caret" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="search-demo-filters" id="demoFilters">
+              <span class="filters-label">Setup</span>
+              <span class="filter-chip">input: <strong>Google review link</strong></span>
+              <span class="filter-chip">output: <strong>tracked QR</strong></span>
+              <span class="filter-chip is-active">Ready to place</span>
+            </div>
+
+            <div class="search-demo-results" id="demoResults">
+              <p class="results-label">What happens on a scan</p>
+              <ul class="result-list">
+                <li class="result-item">
+                  <span class="result-thumb thumb-g" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.05 11.2h-4.3v-2.6H20A8.5 8.5 0 0 0 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="result-body">
+                    <span class="result-title">Direct redirect to Google</span>
+                    <span class="result-meta">One scan opens your official Google review page. No EasierReview page in between.</span>
+                  </span>
+                  <span class="result-date">Google</span>
+                </li>
+                <li class="result-item">
+                  <span class="result-thumb thumb-msg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l3-4 3 2 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="result-body">
+                    <span class="result-title">Scan counted in your dashboard</span>
+                    <span class="result-meta">See today, 7-day, and monthly scans&mdash;clearly labelled as scans, not reviews.</span>
+                  </span>
+                  <span class="result-date">Dashboard</span>
+                </li>
+              </ul>
+              <div class="search-demo-footer">
+                <span>One QR. Straight to Google. Honest scan data.</span>
+                <span class="demo-enter">Scan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10 5 6l4-4M5 6h11a3 3 0 0 1 3 3v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="demo-hint reveal">
+            <span>Paste link</span>
+            <span class="hint-dot"></span>
+            <span>Create tracked QR</span>
+            <span class="hint-dot"></span>
+            <span>Scans open Google directly</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="saving" class="saving-section">
+        <div class="container saving-grid">
+          <div class="saving-copy reveal">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Simple setup
+            </p>
+            <h2 class="section-title">Put your QR where customers can see it.</h2>
+            <p class="section-lead">
+              Easier Reviews turns your Google review share link into a tracked QR code.
+              Place it at the counter, on a table, or on the wall.
+            </p>
+            <p class="section-lead">
+              When customers scan it, they go directly to your Google review page. You see the scan count in your dashboard.
+            </p>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-card reveal">
+              <div class="step-visual visual-feed" aria-hidden="true">
+                <div class="setup-card">
+                  <p class="setup-label">Your Google review link</p>
+                  <div class="setup-input">
+                    <span class="setup-icon">G</span>
+                    <span class="setup-url">Paste your Google review share link...</span>
+                  </div>
+                  <span class="setup-status">QR code ready</span>
+                </div>
+              </div>
+              <div class="step-body">
+                <p class="step-num">1.</p>
+                <div>
+                  <h3>Paste your Google review link</h3>
+                  <p>Use the share link from your Google review page. Easier Reviews turns it into a tracked QR code.</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="step-card reveal">
+              <div class="step-visual visual-tap" aria-hidden="true">
+                <div class="tap-card">
+                  <div class="tap-top">
+                    <span class="tap-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="tap-lines"><i></i><i class="short"></i></span>
+                    <span class="tap-share">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4M5 14v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </div>
+                  <div class="tap-action-row">
+                    <span class="tap-action-pill"><img src="./assets/logo.svg" alt="" /> Your QR code</span>
+                    <span class="tap-cursor"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="step-body">
+                <p class="step-num">2.</p>
+                <div>
+                  <h3>Place the QR at your shop</h3>
+                  <p>Put it on the counter, table, or wall and invite customers to scan it after their visit.</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="step-card reveal">
+              <div class="step-visual visual-note" aria-hidden="true">
+                <div class="note-card review-result-card">
+                  <div class="note-image review-result-top">
+                    <div class="review-result-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                  </div>
+                  <div class="note-meta">
+                    <span class="note-line"></span>
+                    <span class="note-line short"></span>
+                    <span class="note-pill note-pill-google">Google review page</span>
+                  </div>
+                </div>
+              </div>
+              <div class="step-body">
+                <p class="step-num">3.</p>
+                <div>
+                  <h3>They scan and go straight to Google</h3>
+                  <p>Easier Reviews logs the scan and redirects customers to Google. They submit their own review there.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+            <!-- FAQ -->
+      <section id="faq" class="faq-section">
+        <div class="container-narrow">
+          <div class="reveal">
+            <p class="eyebrow eyebrow-center">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Before you start
+            </p>
+            <h2 class="section-title center sr-only-mobile">Questions, answered</h2>
+            <p class="section-lead center max-560">
+              A few common questions about tracked QR codes and how Easier Reviews works.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <article class="faq-item reveal">
+              <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+                <span class="faq-question">How does the QR code work?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              </button>
+              <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="faq-panel-inner">
+                  <p>You paste your Google review share link and Easier Reviews turns it into a tracked QR code. When a customer scans it, we log the scan and redirect them directly to your Google review page.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item reveal">
+              <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+                <span class="faq-question">Does Easier Reviews post reviews to Google automatically?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              </button>
+              <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="faq-panel-inner">
+                  <p>No. Customers open your Google review page directly and submit their own review there. We never post, filter, or write reviews for them.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item reveal">
+              <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+                <span class="faq-question">Do my customers need to download an app?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              </button>
+              <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="faq-panel-inner">
+                  <p>No. They scan the QR code with their phone camera and go straight to your Google review page.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item reveal">
+              <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+                <span class="faq-question">Is this right for my business?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              </button>
+              <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="faq-panel-inner">
+                  <p>Easier Reviews is built for local businesses in India, especially salons, caf&eacute;s, restaurants, clinics, and other small service businesses where a quick scan at the counter can help.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item reveal">
+              <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+                <span class="faq-question">How long does it take to set up?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              </button>
+              <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="faq-panel-inner">
+                  <p>Just a few minutes. Sign up, paste your Google review share link, create your tracked QR code, and place it where customers can see it.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item reveal">
+              <button class="faq-toggle" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">
+                <span class="faq-question">How much does it cost?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              </button>
+              <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6">
+                <div class="faq-panel-inner">
+                  <p>Your first month is free, then Easier Reviews costs &#8377;99/month. There is no permanent free plan, and payment setup is required at signup. You can cancel anytime.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" class="pricing-section">
+        <div class="container-narrow">
+          <div class="reveal">
+            <p class="eyebrow eyebrow-center">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Pricing
+            </p>
+            <h2 class="section-title center">One simple plan.</h2>
+            <p class="section-lead center max-560">
+              Free for the first month. Then &#8377;99/month. No permanent free plan.
+            </p>
+          </div>
+
+          <div class="pricing-grid pricing-grid-single">
+            <article class="price-card price-card-featured reveal">
+              <p class="price-badge">Live plan</p>
+              <p class="price-tier">Easier Reviews</p>
+              <div class="price-amount">
+                <span class="price-currency">&#8377;</span>
+                <span class="price-number">99</span>
+                <span class="price-period">/ month</span>
+              </div>
+              <p class="price-desc">First month free. Payment setup required at signup. Cancel anytime.</p>
+              <ul class="price-list">
+                <li><span class="price-check" aria-hidden="true">&#10003;</span><span>1 tracked Google review QR code</span></li>
+                <li><span class="price-check" aria-hidden="true">&#10003;</span><span>Direct redirect to your Google review page</span></li>
+                <li><span class="price-check" aria-hidden="true">&#10003;</span><span>PNG &amp; SVG QR downloads</span></li>
+                <li><span class="price-check" aria-hidden="true">&#10003;</span><span>Printable counter/wall QR page</span></li>
+                <li><span class="price-check" aria-hidden="true">&#10003;</span><span>Today, 7-day &amp; monthly scan dashboard</span></li>
+              </ul>
+              <a class="btn btn-dark price-btn" href="/signup">Start free trial</a>
+            </article>
+          </div>
+          <p class="pricing-note reveal">First month free, then &#8377;99/month. Payment setup required at signup.</p>
+        </div>
+      </section>
+
+      <!-- CLOSING CTA -->
+      <section class="closing-section">
+        <div class="container">
+          <div class="closing-card reveal">
+            <div class="closing-copy">
+              <h2 class="closing-title">Your Google review page, one scan away.</h2>
+              <p class="closing-lead">
+                Paste your link, put your QR at the counter, and see scans in your dashboard.
+                First month free, then &#8377;99/month. Payment setup required at signup.
+              </p>
+              <div class="closing-actions">
+                <a class="btn btn-dark" href="/signup">Start free trial</a>
+                <a class="btn btn-outline-dark" href="/demo">Try live demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/logo.svg" alt="" class="footer-logo" />
+          <span class="footer-name">Easier Reviews</span>
+        </div>
+        <p class="footer-copy">&copy; 2026 Easier Reviews. Made for local businesses in India.</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
