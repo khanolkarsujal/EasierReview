@@ -1,6 +1,5 @@
 databases:
   - name: easierreview-db
-    engine: postgres
     plan: free
 
 services:

@@ -38,6 +38,7 @@
   - Thin router; health logic in a service module.
   - Shared frontend API helper at `frontend/js/api.js`.
   - `pyproject.toml`, `backend/requirements.txt`, `.env.example`, and `render.yaml`.
+  - Render Blueprint database uses only `name` and `plan`; invalid `engine` field removed.
   - Netlify rewrites for `/api/*` and `/r/*` pointing at the planned Render service.
   - `python -m ruff check .` passes.
   - `python -m pytest` passes (3 tests).
