@@ -3,15 +3,19 @@
 ## Current Phase
 - Unit 0 complete.
 - Git bootstrap complete: repository initialized on `main` and pushed to `https://github.com/khanolkarsujal/EasierReview.git`.
-- M1 Foundation complete locally. Deployment to Render is still pending.
+- M1 Foundation is complete and deployed.
+- Live frontend: `https://easierreview.netlify.app/`.
+- Live API: `https://easierreview-api.onrender.com`.
+- `/api/health` verified directly on Render and through the Netlify rewrite.
 - Render API service uses **Root Directory = `backend`**; commands run from inside `backend/`.
 
 ## Current Goal
-- Deploy the M1 backend to Render with managed Postgres, then verify `/api/health` through the Netlify rewrite.
-- Render service settings: Build `pip install -r requirements.txt`, Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, Health Check `/api/health`.
+- Start M2A Auth: users table, signup/login/logout, Argon2id, HttpOnly session cookies, rate limits, and CSRF Origin checks.
+- Keep the deployed M1 health check green while adding auth.
 
 ## Completed
 - PRD, architecture, standards, workflow rules, overview, and UI context drafted.
+- Root `README.md` added with live URLs, verified health output, architecture, local setup, deployment settings, roadmap, decisions, and development rules.
 - Static landing page implemented at the repo root: `index.html`, `styles.css`, `script.js`, `netlify.toml`, `assets/logo.svg`, and `fonts/`.
 - Fonts `Switzer-Variable.woff2` and `GeneralSans-Variable.woff2` are present and used by the landing page.
 - Unit 0: live SaaS landing page with no waitlist:
@@ -45,14 +49,14 @@
   - Local HTTP smoke test returns `{"status":"ok","service":"easierreview-api"}`.
 
 ## In Progress
-- Render deployment and production verification.
+- M2A Auth implementation.
 
 ## Next Up
-1. Deploy `render.yaml` on Render (web service + managed Postgres).
-2. Copy the real Render service URL into `netlify.toml` if it differs from `https://easierreview-api.onrender.com`.
-3. Verify `https://<netlify-site>/api/health` returns the health JSON.
-4. Start M2A Auth: users table, signup/login/logout, Argon2id, HttpOnly session cookies, rate limits, and CSRF Origin checks.
-5. Build `/signup`, `/login`, and `/demo` pages after auth exists.
+1. Add the users table and first Alembic migration.
+2. Implement signup, login, logout, and session cookies.
+3. Add Argon2id password hashing, rate limits, and Origin checks.
+4. Build `/signup`, `/login`, and `/demo` pages after auth exists.
+5. Add an authenticated `/api/me` endpoint and frontend API helper usage.
 
 ## Open Questions
 - Is there a business that qualifies for Google API access and will let us use its profile?
@@ -80,4 +84,4 @@
 
 ## Session Notes
 - Read `project-overview.md`, then `architecture.md`, then this file.
-- M1 code is local and passing tests, but production deployment is not verified yet.
+- M1 code is deployed; `/api/health` verified on Render and through Netlify. Root `README.md` documents the live setup.
