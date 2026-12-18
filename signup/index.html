@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign up — Easier Reviews</title>
+  <meta name="description" content="Create your Easier Reviews account and start with a free first month." />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/frontend/css/auth.css" />
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <a class="auth-brand" href="/" aria-label="Easier Reviews home">
+      <img src="/assets/logo.svg" alt="" />
+      <span>Easier Reviews</span>
+    </a>
+    <a class="auth-back" href="/">Back to home</a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="signup-title">
+      <span class="auth-eyebrow">First month free</span>
+      <h1 class="auth-title" id="signup-title">Create your account</h1>
+      <p class="auth-copy">Paste your Google review link, get a tracked QR, and see every scan in one dashboard.</p>
+
+      <form class="auth-form" data-auth-form="signup">
+        <div class="auth-field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@yourbusiness.com" />
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" />
+        </div>
+        <button class="auth-button" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-message" data-auth-message role="status" aria-live="polite"></p>
+      <p class="auth-note">Payment setup is added after signup. First month free, then ₹99/month. Cancel anytime.</p>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    Already have an account? <a href="/login/">Log in</a>
+  </footer>
+
+  <script type="module" src="/frontend/js/auth-forms.js"></script>
+</body>
+</html>

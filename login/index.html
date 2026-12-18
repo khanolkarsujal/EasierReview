@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in — Easier Reviews</title>
+  <meta name="description" content="Log in to your Easier Reviews account." />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/frontend/css/auth.css" />
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <a class="auth-brand" href="/" aria-label="Easier Reviews home">
+      <img src="/assets/logo.svg" alt="" />
+      <span>Easier Reviews</span>
+    </a>
+    <a class="auth-back" href="/">Back to home</a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-title">
+      <span class="auth-eyebrow">Welcome back</span>
+      <h1 class="auth-title" id="login-title">Log in</h1>
+      <p class="auth-copy">Open your dashboard to see scans and manage your review QR.</p>
+
+      <form class="auth-form" data-auth-form="login">
+        <div class="auth-field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@yourbusiness.com" />
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password" />
+        </div>
+        <button class="auth-button" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-message" data-auth-message role="status" aria-live="polite"></p>
+      <p class="auth-note">Password reset is handled by Supabase Auth. Add a reset link here once email delivery is configured.</p>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    New here? <a href="/signup/">Create an account</a>
+  </footer>
+
+  <script type="module" src="/frontend/js/auth-forms.js"></script>
+</body>
+</html>

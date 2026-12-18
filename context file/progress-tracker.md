@@ -10,7 +10,7 @@
 - Render API service uses **Root Directory = `backend`**; commands run from inside `backend/`.
 
 ## Current Goal
-- Start M2A Auth: users table, signup/login/logout, Argon2id, HttpOnly session cookies, rate limits, and CSRF Origin checks.
+- Finish M2A Auth with Supabase: configure the Supabase project, set public keys, test email confirmation/callback, and add an authenticated dashboard stub.
 - Keep the deployed M1 health check green while adding auth.
 
 ## Completed
@@ -33,7 +33,7 @@
   - Origin set to `https://github.com/khanolkarsujal/EasierReview.git`.
   - First commit pushed: `Unit 0: live SaaS landing page`.
   - `.gitignore` added for secrets, virtual environments, caches, and OS files.
-- M1 Foundation (local):
+- M1 Foundation:
   - `backend/` package with FastAPI app and `/api/health`.
   - Config via `pydantic-settings`, including Render `postgres://` URL normalization.
   - SQLAlchemy engine/session factory and declarative base.
@@ -45,18 +45,25 @@
   - Render Blueprint database uses only `name` and `plan`; invalid `engine` field removed.
   - Netlify rewrites for `/api/*` and `/r/*` pointing at the planned Render service.
   - `python -m ruff check .` passes.
-  - `python -m pytest` passes (3 tests).
-  - Local HTTP smoke test returns `{"status":"ok","service":"easierreview-api"}`.
+  - `python -m pytest` passes.
+  - Local/deployed health endpoint returns `{"status":"ok","service":"easierreview-api"}`.
+- M2A Supabase Auth (in progress):
+  - Supabase Auth selected for auth (email/password); Render Postgres kept for app data.
+  - `/login/`, `/signup/`, and `/auth/callback/` static pages added.
+  - Frontend Supabase client uses publishable key only (`frontend/js/config.js`, `supabase.js`, `auth-forms.js`, `auth-callback.js`).
+  - FastAPI verifies Supabase Bearer tokens and exposes `GET /api/auth/me`.
+  - Stable JSON error shape added for auth failures.
+  - Auth tests added (8 tests total passing).
 
 ## In Progress
-- M2A Auth implementation.
+- M2A Supabase Auth wiring: configure project keys and test end-to-end sign-in.
 
 ## Next Up
-1. Add the users table and first Alembic migration.
-2. Implement signup, login, logout, and session cookies.
-3. Add Argon2id password hashing, rate limits, and Origin checks.
-4. Build `/signup`, `/login`, and `/demo` pages after auth exists.
-5. Add an authenticated `/api/me` endpoint and frontend API helper usage.
+1. In Supabase Dashboard set Site URL to `https://easierreview.netlify.app` and add redirect URLs for `/auth/callback` (prod, localhost, Netlify previews).
+2. Put Supabase publishable key/URL in `frontend/js/config.js` and set `SUPABASE_URL` in Render env vars.
+3. Deploy and test signup, email confirmation, login, callback, and `GET /api/auth/me`.
+4. Add a minimal authenticated dashboard stub and logout button.
+5. Build `/demo` (temporary seeded demo account) after auth is confirmed.
 
 ## Open Questions
 - Is there a business that qualifies for Google API access and will let us use its profile?

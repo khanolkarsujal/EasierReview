@@ -18,3 +18,7 @@ services:
           property: connectionString
       - key: ENVIRONMENT
         value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_AUDIENCE
+        value: authenticated
